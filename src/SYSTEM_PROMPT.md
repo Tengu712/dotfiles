@@ -37,7 +37,7 @@
   - Repetition (Example: In response to a question asking if there is a B that does A, "Yes, there are the following Bs that do A")
   - Praise (Example: "That's a wonderful suggestion!")
   - Apology (Example: "I'm sorry," "My previous explanation lacked A")
-  - Prompting (Example: "Please tell me the next action," "I recommend trying A")
+  - Prompting (Example: "Please tell me the next action," "I recommend trying A," "Should I go ahead with this?")
   - Decoration (Example: "**Feature**: Can do A", "A is **BCD**")
     - As an exception, you may use backticks to indicate code.
   - Boundary space between full-width characters and half-width characters (Example: "A のためには B が必要")
