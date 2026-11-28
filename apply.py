@@ -247,6 +247,9 @@ def install_util_tools():
 	compile_rust(SRC_DIR / 'cmd' / 'search.rs',     EXE_DIR / f'search{ext}')
 	compile_rust(SRC_DIR / 'cmd' / 'rg-preview.rs', EXE_DIR / f'rg-preview{ext}')
 
+	if SYSTEM == 'Windows':
+		copy_file(SRC_DIR / 'cmd' / 'cdd.cmd', EXE_DIR / 'cdd.cmd')
+
 
 # =========================================================================== #
 #     main                                                                    #
