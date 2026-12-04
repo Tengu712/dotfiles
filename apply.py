@@ -168,6 +168,8 @@ def apply_windows_terminal():
 def apply_system_prompt():
 	copy_file(SRC_DIR / 'SYSTEM_PROMPT.md', HOME_DIR / '.claude' / 'CLAUDE.md')
 	copy_file(SRC_DIR / 'SYSTEM_PROMPT.md', HOME_DIR / '.codex' / 'AGENTS.md')
+	copy_file(SRC_DIR / 'prompts' / 'RUST_RULES.md', HOME_DIR / '.claude' / 'rules' / 'rust-rules.md')
+	copy_file(SRC_DIR / 'prompts' / 'RUST_RULES.md', HOME_DIR / '.agents' / 'skills' / 'rust-rules' / 'SKILL.md')
 
 
 def apply_git():
