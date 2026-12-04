@@ -1,4 +1,8 @@
-use std::{env, fs, io::ErrorKind, path::Path};
+use std::{
+    env, fs,
+    io::ErrorKind,
+    path::{Path, PathBuf},
+};
 
 type Data = Vec<(String, String)>;
 
@@ -49,7 +53,7 @@ fn cd(data: Data, target: &str) {
         if id != target {
             continue;
         }
-        println!("{}", fs::canonicalize(to).unwrap().display());
+        println!("{}", canonicalize(&to).display());
         return;
     }
     panic!("{} is not registered", target);
@@ -63,7 +67,7 @@ fn register(mut data: Data, id: &str, to: &str) -> Data {
         panic!("{} is already registered", id);
     }
 
-    let to = fs::canonicalize(to).expect("path is invalid");
+    let to = canonicalize(to);
     if !to.is_dir() {
         panic!("{} is not a directory", to.display());
     }
@@ -76,4 +80,13 @@ fn register(mut data: Data, id: &str, to: &str) -> Data {
     data.push((id.to_owned(), to.to_owned()));
     data.sort_by(|a, b| a.0.cmp(&b.0));
     data
+}
+
+fn canonicalize(path: &str) -> PathBuf {
+    let path = fs::canonicalize(path).expect("path is invalid");
+
+    match path.to_str().and_then(|s| s.strip_prefix(r"\\?\")) {
+        Some(s) if !s.starts_with(r"UNC\") => PathBuf::from(s),
+        _ => path,
+    }
 }
