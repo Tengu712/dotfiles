@@ -4,6 +4,11 @@
   },
   "enable_language_server": false,
   "buffer_font_size": 12,
+  "languages": {
+    "Go": {
+      "enable_language_server": true,
+    }
+  },
   "theme": {
     "mode": "system",
     "light": "One Light",
