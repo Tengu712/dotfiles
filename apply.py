@@ -224,6 +224,11 @@ def apply_vim():
 	)
 
 
+def apply_zed():
+	copy_file(SRC_DIR / 'zed' / 'settings.json', HOME_DIR / '.config' / 'zed' / 'settings.json')
+	copy_file(SRC_DIR / 'zed' / 'keymap.json',   HOME_DIR / '.config' / 'zed' / 'keymap.json')
+
+
 def apply_mise():
 	copy_file(SRC_DIR / 'mise.toml', HOME_DIR / '.config' / 'mise' / 'config.toml')
 	subprocess.run(['mise', 'install'], check=True)
@@ -265,6 +270,7 @@ apply_windows_terminal()
 apply_system_prompt()
 apply_git()
 apply_vim()
+apply_zed()
 apply_mise()
 apply_lazygit()
 install_util_tools()

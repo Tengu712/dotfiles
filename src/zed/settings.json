@@ -1,0 +1,11 @@
+{
+  "enable_language_server": false,
+  "buffer_font_size": 12,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
+  "ui_font_size": 14,
+  "vim_mode": true,
+}

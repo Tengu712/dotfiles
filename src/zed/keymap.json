@@ -1,0 +1,22 @@
+[
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "g h": "vim::StartOfLine",
+      "g j": "vim::FirstNonWhitespace",
+      "g l": "vim::EndOfLine"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "j j": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "f": "vim::Search"
+    }
+  }
+]
