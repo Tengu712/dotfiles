@@ -2,17 +2,28 @@
   "agent": {
     "use_modifier_to_send": true
   },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
   "enable_language_server": false,
   "buffer_font_size": 12,
   "languages": {
-    "Go": {
-      "enable_language_server": true,
-    }
+    "CSS": { "hard_tabs": true },
+    "Go": { "enable_language_server": true },
+    "HTML": { "hard_tabs": true },
+    "JSON": { "hard_tabs": true, "tab_size": 4 },
   },
   "theme": {
     "mode": "system",
     "light": "One Light",
     "dark": "One Dark",
+  },
+  "show_whitespaces": "all",
+  "whitespace_map": {
+    "space": "_",
+    "tab": "~",
   },
   "ui_font_size": 14,
   "vim_mode": true,
