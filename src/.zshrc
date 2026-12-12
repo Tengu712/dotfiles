@@ -14,6 +14,9 @@ function rbg() {
 	"$@" > /dev/null 2>&1 &
 }
 alias tc='tee >(pbcopy)'
+function gp() {
+	openssl rand 256 | LC_ALL=C tr -dc '[:graph:]' | head -c 24; echo
+}
 
 # Change Directory
 function cdd() {
