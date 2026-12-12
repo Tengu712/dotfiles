@@ -13,18 +13,21 @@
     "CSS": { "hard_tabs": true },
     "Go": { "enable_language_server": true },
     "HTML": { "hard_tabs": true },
+    "JavaScript": { "hard_tabs": true },
     "JSON": { "hard_tabs": true, "tab_size": 4 },
+    "Python": { "hard_tabs": true },
+    "Shell Script": { "hard_tabs": true }
   },
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "One Dark",
+    "dark": "One Dark"
   },
   "show_whitespaces": "all",
   "whitespace_map": {
     "space": "_",
-    "tab": "~",
+    "tab": "~"
   },
   "ui_font_size": 14,
-  "vim_mode": true,
+  "vim_mode": true
 }
