@@ -1,5 +1,8 @@
+[settings]
+minimum_release_age = "5d"
+
 [tools]
-fzf = "0.74.4"
-lazygit = "0.65.1"
-ripgrep = "15.2.0"
+fzf = "latest"
+lazygit = "latest"
+ripgrep = "latest"
 rust = "stable"
