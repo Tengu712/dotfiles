@@ -55,6 +55,7 @@ autocmd FileType swift setlocal expandtab nolist
 autocmd FileType go    setlocal nolist
 
 " Utils
+command! -nargs=+ -complete=shellcmd XX execute 'tab terminal ++shell' <q-args> | setlocal nonumber
 command! LN echo line('.')
 command! LG tab terminal ++close lazygit
 command! HG echo synIDattr(synID(line("."), col("."), 1), "name")
