@@ -1,9 +1,7 @@
 # dotfiles
 
-Use zsh on macOS, cmd on Windows and install mise.
-
-Run `apply.py` with Python:
+Use zsh on macOS, cmd on Windows and install mise, and run the following:
 
 ```
-python apply.py
+mise run apply
 ```

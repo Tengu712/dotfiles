@@ -1,2 +1,9 @@
+[settings]
+minimum_release_age = "5d"
+
+[tasks.apply]
+dir = "{{cwd}}"
+run = "python {{config_root}}/apply.py"
+
 [tools]
 python = "latest"
