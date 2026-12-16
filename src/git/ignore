@@ -4,11 +4,11 @@
 .DS_Store
 .pnpm/
 .pnpm-store/
-agent-sessions/
-AGENTS.md
-CLAUDE.md
 AGENTS.local.md
+AGENTS.md
 CLAUDE.local.md
+CLAUDE.md
 compile_commands.json
 compile_flags.txt
+DR.yml
 tmpclaude*

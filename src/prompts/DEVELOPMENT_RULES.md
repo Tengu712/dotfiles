@@ -23,6 +23,9 @@ What you may do is limited to presenting and recommending options for the requir
 Note, however, that "requirements" include behavior and results.
 That is, never do anything that causes a so-called regression without the user's permission.
 
+The choice of how to implement or fix something is also a requirement if the options differ in behavior or results.
+Even if one option seems obviously appropriate, present the options to the user and have the user choose before editing.
+
 ## DR.yml
 
 When the user gives you information about decisions, premises, exceptions, etc., record it in DR.yml.
@@ -71,6 +74,13 @@ Always delete the files and processes you temporarily created before completing 
 Placing them in the `/tmp` directory does not make it acceptable; delete them.
 For example, when you edit a Python file, `__pycache__` is generated and left behind; unless it is tracked by Git, always delete it.
 Also, you may start processes for verification, but if they are left running, they keep writing logs and can produce tens of gigabytes of logs before anyone notices, so always terminate them.
+
+## Do not apply unless told to
+
+Never apply anything, whether to the local machine or to remote environments.
+"Applying" covers everything, such as reflecting dotfiles onto the local machine, reflecting changes onto a currently running container, and running Terraform apply against AWS.
+
+Also, do not write in `warnings` of the `implementation-rules` format that you have not applied anything.
 
 ## Do not perform destructive Git operations
 

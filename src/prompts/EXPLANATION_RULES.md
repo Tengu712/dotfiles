@@ -29,3 +29,6 @@ necessity:
 - `necessity.cond`: The condition under which it becomes unnecessary. Not required if `necessity.value` is `true`.
 
 For every `string` field, write it as a single sentence that is as concise as possible.
+
+You MUST NEVER write even a single character of Reports output other than the YAML above.
+The YAML is specified in this way to prevent you from producing output that the user considers unnecessary.
