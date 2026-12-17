@@ -1,6 +1,6 @@
 let g:fern#renderer = "nerdfont"
 let g:fern#default_hidden = 1
-let g:fern#default_exclude = '^\%(\.git\|\.cache\|.*\.swp\|\.DS_Store\|target\|node_modules\)$'
+let g:fern#default_exclude = join(map(copy(g:search_exclude), {_, v -> glob2regpat(v)}), '\|')
 let g:fern#disable_drawer_tabpage_isolation = 1
 let g:fern#disable_drawer_smart_quit = 1
 

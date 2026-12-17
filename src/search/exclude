@@ -1,0 +1,11 @@
+*.swp
+.cache
+.DS_Store
+.git
+.opam
+_build
+build
+dist
+node_modules
+_opam
+target

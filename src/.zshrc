@@ -30,8 +30,9 @@ function cdd() {
 }
 
 # Search
-alias af='search af'
-alias ag='search ag'
+SEARCH_EXCLUDE=(${(f)"$(<$HOME/.config/search/exclude)"})
+alias af='search af "${SEARCH_EXCLUDE[@]}"'
+alias ag='search ag "${SEARCH_EXCLUDE[@]}"'
 
 # Vim
 alias vf='vim -c VF'

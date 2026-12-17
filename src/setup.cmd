@@ -13,8 +13,11 @@ call "%VCVARS_PATH%"
 
 doskey cdoc=cd %USERPROFILE%\Documents
 
-doskey af=search af
-doskey ag=search ag
+set "SEARCH_EXCLUDE="
+for /f "usebackq delims=" %%i in ("%USERPROFILE%\.config\search\exclude") do call set "SEARCH_EXCLUDE=%%SEARCH_EXCLUDE%% %%i"
+doskey af=search af%SEARCH_EXCLUDE%
+doskey ag=search ag%SEARCH_EXCLUDE%
+set "SEARCH_EXCLUDE="
 
 doskey vf=vim -c VF
 doskey vg=vim -c VG

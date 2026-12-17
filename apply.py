@@ -251,6 +251,10 @@ def apply_lazygit():
 	copy_file(SRC_DIR / 'lazygit-config.yml', lazygit_cfg / 'config.yml')
 
 
+def apply_search_exclude():
+	copy_file(SRC_DIR / 'search' / 'exclude', HOME_DIR / '.config' / 'search' / 'exclude')
+
+
 def install_util_tools():
 	ext = '.exe' if SYSTEM == 'Windows' else ''
 	compile_rust(SRC_DIR / 'cmd' / 'cddrs.rs',      EXE_DIR / f'cddrs{ext}')
@@ -276,4 +280,5 @@ apply_vim()
 apply_zed()
 apply_mise()
 apply_lazygit()
+apply_search_exclude()
 install_util_tools()

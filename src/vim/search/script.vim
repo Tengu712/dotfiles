@@ -24,7 +24,7 @@ endfunction
 function! s:SearchWith(arg) abort
 	let l:tmpfile = tempname()
 	let l:bufnr = empty(bufname('%')) ? -1 : bufnr('%')
-	call term_start(['search', a:arg, l:tmpfile], {
+	call term_start(['search', a:arg, '--out=' . l:tmpfile] + g:search_exclude, {
 		\ 'exit_cb': {_job, _status -> s:SearchExitCallback(l:tmpfile, l:bufnr)},
 		\ 'term_finish': 'close',
 		\ 'curwin': 1,

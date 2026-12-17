@@ -118,6 +118,9 @@ function! ShowColors()
 endfunction
 command! Colors call ShowColors()
 
+" Common exclusion globs
+let g:search_exclude = readfile($HOME . '/.config/search/exclude')
+
 " Third-party Plugins
 runtime fern.vim
 runtime gitgutter.vim

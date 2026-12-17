@@ -5,55 +5,26 @@ use std::{
     process::{self, Command, Stdio},
 };
 
-macro_rules! cat {
-    ($($item:expr,)+) => {
-        concat!($($item),+)
-    };
-}
-
-macro_rules! list {
-    ($($item:expr,)+) => {
-        [$($item),+]
-    };
-}
-
-macro_rules! with_tail_comma {
-    ($item:expr) => {
-        concat!($item, ",")
-    };
-}
-
-macro_rules! as_glob_flag {
-    ($item:expr) => {
-        concat!("--glob=!", $item, "/**")
-    };
-}
-
-macro_rules! ignore_list {
-    ($around:ident, $filter:ident) => {
-        $around!(
-            $filter!(".git"),
-            $filter!("_build"),
-            $filter!("build"),
-            $filter!("target"),
-            $filter!("dist"),
-            $filter!("node_modules"),
-            $filter!(".opam"),
-            $filter!("_opam"),
-        )
-    };
-}
-
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
-        eprintln!("usage: search (af|ag) [tmp-filepath]");
+        eprintln!("usage: search (af|ag) [--out=tmp-filepath] [exclude-glob...]");
         process::exit(1);
     }
 
+    let mut tmpfile = None;
+    let mut exclude_args = Vec::with_capacity(args.len());
+
+    for arg in &args[2..] {
+        match arg.strip_prefix("--out=") {
+            Some(v) => tmpfile = Some(v),
+            None => exclude_args.push(format!("--glob=!{arg}")),
+        }
+    }
+
     match args[1].as_str() {
-        "af" => af(args.get(2)),
-        "ag" => ag(args.get(2)),
+        "af" => af(&exclude_args, tmpfile),
+        "ag" => ag(&exclude_args, tmpfile),
         v => {
             eprintln!("invalid argument: {v}");
             process::exit(1);
@@ -61,10 +32,15 @@ fn main() {
     }
 }
 
-fn af(tmpfile: Option<&String>) {
-    const ARGS: &[&str] = &[
-        "--walker-skip",
-        ignore_list!(cat, with_tail_comma),
+fn af(exclude_args: &[String], tmpfile: Option<&str>) {
+    const RG_ARGS: &[&str] = &[
+        "--files",
+        "--hidden",
+        "--follow",
+        "--no-ignore",
+        "--no-messages",
+    ];
+    const FZF_ARGS: &[&str] = &[
         "--preview",
         #[cfg(target_os = "macos")]
         "cat {}",
@@ -72,9 +48,17 @@ fn af(tmpfile: Option<&String>) {
         "type {}",
     ];
 
-    let output = Command::new("fzf")
-        .args(ARGS)
+    let output = Command::new("rg")
+        .args(RG_ARGS)
+        .args(exclude_args)
         .stdin(Stdio::inherit())
+        .stderr(Stdio::inherit())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let output = Command::new("fzf")
+        .args(FZF_ARGS)
+        .stdin(Stdio::from(output.stdout.unwrap()))
         .stderr(Stdio::inherit())
         .stdout(Stdio::piped())
         .output()
@@ -82,7 +66,7 @@ fn af(tmpfile: Option<&String>) {
     out(&output.stdout, tmpfile);
 }
 
-fn ag(tmpfile: Option<&String>) {
+fn ag(exclude_args: &[String], tmpfile: Option<&str>) {
     const RG_ARGS: &[&str] = &[
         "--hidden",
         "--line-number",
@@ -105,7 +89,7 @@ fn ag(tmpfile: Option<&String>) {
 
     let output = Command::new("rg")
         .args(RG_ARGS)
-        .args(ignore_list!(list, as_glob_flag))
+        .args(exclude_args)
         .arg("")
         .stdin(Stdio::inherit())
         .stderr(Stdio::inherit())
@@ -122,9 +106,9 @@ fn ag(tmpfile: Option<&String>) {
     out(&output.stdout, tmpfile);
 }
 
-fn out(stdout: &[u8], tmpfile: Option<&String>) {
+fn out(stdout: &[u8], tmpfile: Option<&str>) {
     if let Some(tmpfile) = tmpfile {
-        let Ok(mut tmpfile) = File::create(&tmpfile) else {
+        let Ok(mut tmpfile) = File::create(tmpfile) else {
             eprintln!("{} not exist or something is wrong", tmpfile);
             process::exit(1);
         };
