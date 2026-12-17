@@ -166,8 +166,8 @@ def apply_windows_terminal():
 
 
 def apply_system_prompt():
-	copy_file(SRC_DIR / 'SYSTEM_PROMPT.md', HOME_DIR / '.claude' / 'CLAUDE.md')
-	copy_file(SRC_DIR / 'SYSTEM_PROMPT.md', HOME_DIR / '.codex' / 'AGENTS.md')
+	copy_file(SRC_DIR / 'prompts' / 'SYSTEM_PROMPT.md', HOME_DIR / '.claude' / 'CLAUDE.md')
+	copy_file(SRC_DIR / 'prompts' / 'SYSTEM_PROMPT.md', HOME_DIR / '.codex' / 'AGENTS.md')
 
 	for src in (SRC_DIR / 'prompts').glob('*.md'):
 		name = src.stem.lower().replace('_', '-')

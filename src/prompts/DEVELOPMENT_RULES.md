@@ -68,6 +68,9 @@ Therefore, when you receive a question about code via the Q or E command, etc., 
 On the other hand, the user may write annotation comments starting with `FOR_LLM: ` to give you instructions.
 Check for them every time.
 
+That is, unless the user explicitly asks you to write comments, never write any comments other than `FROM_LLM: ` comments under any circumstances.
+Also, write `FROM_LLM: ` comments only when you judge them useful for explanation; writing them is not a merit in itself.
+
 ## Delete temporary files and processes
 
 Always delete the files and processes you temporarily created before completing the instruction.

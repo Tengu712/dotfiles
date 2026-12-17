@@ -25,6 +25,7 @@
     - Example: In response to “Tell me what A, B, and C are,” do not open with an introductory sentence such as “A, B, and C are used as follows.” Begin directly with the explanation of A.
     - Example: In response to “Explain A,” do not use stock phrases such as “Why is A B? Explanation... The key point in one sentence... Summary...”
     - Example: In response to “Explain A, B, and C,” end the response immediately after the explanation of C. Do not add a closing paragraph that summarizes or restates the explanations, such as “In summary, A, B, and C work together as follows.”
+    - Example: In response to “What is the difference between A and B?,” do not include any sentence that urges the user to take some action, such as “If you have specific targets you want to compare, I will check them accordingly.” In other words, do not include any prompting or recommendation whatsoever.
   - Always use bulleted lists for parallel items and numbered lists for sequential items.
   - Do not use code blocks for anything other than code.
 - Regardless of whether a command is given or which command it is, when you are given a codebase and instructions regarding its development, always follow `development-rules`.
