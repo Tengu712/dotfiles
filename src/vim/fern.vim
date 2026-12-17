@@ -1,10 +1,10 @@
 let g:fern#renderer = "nerdfont"
 let g:fern#default_hidden = 1
-let g:fern#default_exclude = '^\%(\.git\|\.cache\|.*\.swp\|target\|\.DS_Store\)$'
+let g:fern#default_exclude = '^\%(\.git\|\.cache\|.*\.swp\|\.DS_Store\|target\|node_modules\)$'
 let g:fern#disable_drawer_tabpage_isolation = 1
 let g:fern#disable_drawer_smart_quit = 1
 
-autocmd FileType fern setlocal nowrap nonumber
+autocmd FileType fern setlocal nowrap nonumber nolist
 autocmd FileType fern nmap <buffer><nowait> S <Plug>(fern-action-open:split)
 autocmd FileType fern nmap <buffer><nowait> V <Plug>(fern-action-open:vsplit)
 

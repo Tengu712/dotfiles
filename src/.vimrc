@@ -95,7 +95,7 @@ noremap gj ^
 noremap gl $
 
 " Utils
-command! -nargs=+ -complete=shellcmd XX execute 'tab terminal ++shell' <q-args> | setlocal nonumber
+command! -nargs=+ -complete=shellcmd XX execute 'tab terminal ++shell' <q-args> | setlocal nonumber nolist
 command! LN echo line('.')
 command! LG tab terminal ++close lazygit
 command! HG echo synIDattr(synID(line("."), col("."), 1), "name")
