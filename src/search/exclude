@@ -2,7 +2,9 @@
 .cache
 .DS_Store
 .git
+.next
 .opam
+.pnpm-store
 _build
 build
 dist
