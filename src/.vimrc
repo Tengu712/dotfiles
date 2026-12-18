@@ -89,6 +89,7 @@ autocmd FileType go    setlocal nolist
 
 " Bindings
 inoremap <silent> jj <ESC>
+nnoremap <C-t> :tabnew<CR>
 nnoremap f /
 noremap gh 0
 noremap gj ^
