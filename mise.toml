@@ -2,8 +2,7 @@
 minimum_release_age = "5d"
 
 [tasks.apply]
-dir = "{{cwd}}"
-run = "python {{config_root}}/apply.py"
+run = "python apply.py"
 
 [tools]
-python = "latest"
+python = "3.15.3"

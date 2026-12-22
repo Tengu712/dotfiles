@@ -2,7 +2,7 @@
 minimum_release_age = "5d"
 
 [tools]
-fzf = "latest"
-lazygit = "latest"
-ripgrep = "latest"
-rust = "stable"
+fzf = "0.76.0"
+lazygit = "0.68.0"
+ripgrep = "16.0.0"
+rust = "1.100.1"
