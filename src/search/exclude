@@ -6,7 +6,6 @@
 .opam
 .pnpm-store
 _build
-build
 dist
 node_modules
 _opam
