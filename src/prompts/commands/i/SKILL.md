@@ -1,11 +1,12 @@
 ---
-name: implementation-rules
-description: Rules that must always be followed for the I command.
+name: i
+disable-model-invocation: true
+description: Rules that must always be followed for the `i` command.
 ---
 
 ## Implementation Rules
 
-These rules must always be followed for the I command.
+These rules must always be followed for the `i` command.
 
 ## Format
 

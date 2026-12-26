@@ -28,17 +28,16 @@ if SYSTEM == 'Linux':
 # =========================================================================== #
 
 
-def copy_directory(src, dst):
-	if dst.exists():
-		shutil.rmtree(dst)
-	shutil.copytree(src, dst)
-	print(f'copied {src} -> {dst}')
-
-
 def copy_file(src, dst):
 	dst.parent.mkdir(parents=True, exist_ok=True)
 	shutil.copy2(src, dst)
 	print(f'copied {src} -> {dst}')
+
+
+def copy_directory(src, dst, ignore=None):
+	if dst.exists():
+		shutil.rmtree(dst)
+	shutil.copytree(src, dst, ignore=ignore, copy_function=lambda s, d: copy_file(Path(s), Path(d)))
 
 
 def clone_git(url, dst):
@@ -169,10 +168,14 @@ def apply_system_prompt():
 	copy_file(SRC_DIR / 'prompts' / 'SYSTEM_PROMPT.md', HOME_DIR / '.claude' / 'CLAUDE.md')
 	copy_file(SRC_DIR / 'prompts' / 'SYSTEM_PROMPT.md', HOME_DIR / '.codex' / 'AGENTS.md')
 
-	for src in (SRC_DIR / 'prompts').glob('*.md'):
+	for src in (SRC_DIR / 'prompts').glob('*_RULES.md'):
 		name = src.stem.lower().replace('_', '-')
 		copy_file(src, HOME_DIR / '.claude' / 'rules' / f'{name}.md')
 		copy_file(src, HOME_DIR / '.agents' / 'skills' / name / 'SKILL.md')
+
+	for src in (SRC_DIR / 'prompts' / 'commands').iterdir():
+		copy_directory(src, HOME_DIR / '.claude' / 'skills' / src.name, shutil.ignore_patterns('agents'))
+		copy_directory(src, HOME_DIR / '.agents' / 'skills' / src.name)
 
 
 def apply_git():

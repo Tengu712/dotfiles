@@ -1,11 +1,12 @@
 ---
-name: explanation-rules
-description: Rules that must always be followed for the E command.
+name: e
+disable-model-invocation: true
+description: Rules that must always be followed for the `e` command.
 ---
 
 ## Explanation Rules
 
-These rules must always be followed for the E command.
+These rules must always be followed for the `e` command.
 
 ## Format
 

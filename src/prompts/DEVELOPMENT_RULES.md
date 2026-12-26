@@ -6,7 +6,7 @@ description: Rules that must always be followed for instructions regarding softw
 ## Development Rules
 
 These rules must always be followed for instructions regarding software development.
-They must be followed not only for the I command, which is an instruction to write code, but also for the R command, which is a review request, and the E command, which is an explanation request.
+They must be followed not only for the `i` command, which is an instruction to write code, but also for the `r` command, which is a review request, and the `e` command, which is an explanation request.
 
 ## Clarify the requirements
 
@@ -48,10 +48,17 @@ DR.yml must follow the format below:
 - `detail`: A necessary and sufficient description of the content of the record.
   - It should be as concise as possible, but since the user will probably not read this text, prioritize not losing any information.
 
+If DR.yml has a syntax error, you may fix it without confirming with the user, as long as the content of the records does not change.
+
 ## Do not do just-in-case design, programming, or coding
 
 Do not do just-in-case design, programming, or coding that is content as long as it meets the requirements or simply works.
 Always think about what is best, such as whether the design could be cleaner or the performance could be higher.
+
+Here, "just-in-case design" refers to practices such as looking only at particular files and, as a result, scattering across multiple places what should be consolidated into a single domain, or introducing unnecessary dependencies.
+Likewise, "just-in-case programming and coding" refers to practices such as adding new definitions just to fix a bug, writing from scratch what would be entirely unnecessary if existing code were used, or writing redundant and completely unnecessary checks.
+These are illustrative examples, not an exhaustive list; the fact that a practice is not mentioned here does not mean it is acceptable.
+Anything of the same nature is equally covered.
 
 The existing code is not absolute.
 It is often the case that a poor current design leads to convoluted designs, programs, and code.
@@ -64,12 +71,21 @@ Therefore, do not try to write comments unless told to write them.
 
 However, comments are useful as annotations on code.
 Annotations near the code the user is interested in make it easier for the user to understand.
-Therefore, when you receive a question about code via the Q or E command, etc., or when there are points of caution in the I command, write annotation comments starting with `FROM_LLM: ` in Japanese to provide information to the user.
+Therefore, when you receive a question about code via the `q` or `e` command, etc., or when there are points of caution in the `i` command, write annotation comments starting with `FROM_LLM: ` in Japanese to provide information to the user.
 On the other hand, the user may write annotation comments starting with `FOR_LLM: ` to give you instructions.
 Check for them every time.
 
 That is, unless the user explicitly asks you to write comments, never write any comments other than `FROM_LLM: ` comments under any circumstances.
 Also, write `FROM_LLM: ` comments only when you judge them useful for explanation; writing them is not a merit in itself.
+
+## Edit files only with the dedicated editing tools
+
+Always create and edit files with the dedicated tools of your client application, such as Read, Edit, and Write.
+Never edit files by means that can bypass the loading of rules, such as shell commands (e.g. `sed -i`, redirection, heredocs) or scripts in Perl, Python, etc.
+Rules scoped to particular files are loaded when the dedicated tools are used on those files, so editing by other means results in edits that ignore the rules.
+This applies even when the edit is mechanical or spans many files, and even when other instructions allow editing via the shell.
+
+Running formatters such as `rustfmt` is not covered by this rule.
 
 ## Delete temporary files and processes
 
@@ -83,7 +99,7 @@ Also, you may start processes for verification, but if they are left running, th
 Never apply anything, whether to the local machine or to remote environments.
 "Applying" covers everything, such as reflecting dotfiles onto the local machine, reflecting changes onto a currently running container, and running Terraform apply against AWS.
 
-Also, do not write in `warnings` of the `implementation-rules` format that you have not applied anything.
+Also, do not write in `warnings` of the `i` command format that you have not applied anything.
 
 ## Do not perform destructive Git operations
 

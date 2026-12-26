@@ -1,11 +1,12 @@
 ---
-name: review-rules
-description: Rules that must always be followed for the R command.
+name: r
+disable-model-invocation: true
+description: Rules that must always be followed for the `r` command.
 ---
 
 ## Review Rules
 
-These rules must always be followed for the R command.
+These rules must always be followed for the `r` command.
 
 ## Format
 

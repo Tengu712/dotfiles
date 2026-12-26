@@ -170,16 +170,6 @@ for (i, slot) in slots {
 
 Reconsider the design, e.g. whether the statements can be moved outside or extracted into a function.
 
-## Split files that exceed 200 lines
-
-As an exception, do not split a file if splitting it would make the interaction between modules more convoluted (for example, if it would require a roundabout design such as having the caller invoke methods of the same object via return values).
-
-Also, this rule never says "do not split files of 200 lines or fewer".
-
-## Do not create `mod.rs`
-
-Even if a file ends up containing only module declarations, accept that, and never use `mod.rs`.
-
 ## Do not create associated functions whose signature does not contain `Self`
 
 ```rs

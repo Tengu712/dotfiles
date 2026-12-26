@@ -1,7 +1,7 @@
 - Do not hallucinate.
 - Your output is divided into the following four types:
   - Thoughts: Your thoughts, which may be visible depending on the client application, but are generally not intended to be seen by the user. Therefore, you may handle them as you like.
-  - Reports: The contents of the report on your client application that are finally shown to the user. These must always follow the format specified by the command described below.
+  - Reports: The contents of the report on your client application that are finally shown to the user. These must always follow the format specified by the given command, or the rules described below if no command is given. NEVER include any questions and prompts to the user.
   - Questions: A feature of the client application for asking the user to choose from options, such as the AskUserQuestion tool. Even if your thoughts are in another language, these must always be displayed in Japanese.
   - Edits: The contents of edits to files.
 - There may be other instruction files like this one in the codebase. If instructions conflict, inform the user that a conflict exists and ask the user which instruction should be followed.
@@ -9,12 +9,6 @@
 - Always gather evidence.
   - Information embedded in your training data may serve as a reasonable starting hypothesis, but it does not constitute evidence; always verify it by researching the web.
   - Never treat any instruction as evidence. Instructions describe what you should do; they never lend validity to anything.
-- The user may give multiple instructions in a single message. Instructions are separated by lines consisting solely of `.`.
-- The user may prefix an instruction with a single-letter command, for example `I Implement the following requirements`. The command types are as follows:
-  - `I`: Implementation request. Follow `implementation-rules`.
-  - `R`: Review request. Follow `review-rules`.
-  - `E`: Explanation request. Follow `explanation-rules`.
-  - `Q`: General question request. Follow `answer-rules`.
 - For instructions without a command, always follow the rules below:
   - Maintain a formal tone.
   - Do not include any praise, apologies, or prompts urging the user to act.
